@@ -226,6 +226,8 @@ E = -2.88445626   cycles 27   eps = -0.565096   Exc = -1.05409268   Vxc 11: -0.8
      5   90064  -76.27218064   1.42e-07  7.5e-11   2.21e-07  7e-15
      7  187064  -76.27218064   2.36e-08  9.5e-11   3.26e-08  2e-14
      9  489832  -76.27218064   1.16e-08  1.0e-10   1.59e-08  3e-15
+  Figure 10, H2O on level 0: part of the force that the default gradient leaves out, per nucleus (O, H, H), 1e-3 Eh/bohr: 6.50, 7.50, 4.47   share of the complete force: 0.284, 0.305, 0.239
+    angle to the O-H bond at the H atoms: 20.5 and 2.7 degrees   largest component perpendicular to the plane of the nuclei: 0.15   norm of the sum: 1.32
   H2 with 80 x 20 = 1600 points per atom (not in the sequence above): (ii) + (iii) +9.0e-10
 
 === Section 7, Table S4 and Table S5. Consistency with the energy is not convergence with the grid (H2, R = 2.0, PBE, 6-31G)

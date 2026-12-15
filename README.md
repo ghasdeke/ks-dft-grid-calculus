@@ -13,8 +13,10 @@ parameters of a functional are ordinary derivatives of this function, and every 
 differences of energies. Functionals: LDA (Slater + VWN5), PBE, PBE0, Hartree–Fock, and a seven-parameter neural
 network in place of the PBE exchange enhancement factor.
 
-Version 1.0.0 is the version described in the submitted manuscript. Every number in the article and its Supporting
-Information is produced by `code/make_numbers.py`, every figure by `code/figures.py`.
+Version 1.0.1 is the version described in the submitted manuscript. Every number in the article and its Supporting
+Information is produced by `code/make_numbers.py`, every figure by `code/figures.py`. (Version 1.0.1 adds the picture of
+water, Figure 10, with its ray tracer `code/molrender.py` and the numbers quoted with it; the program and all other
+numbers are those of version 1.0.0.)
 
 ## Install
 
@@ -37,8 +39,9 @@ python make_numbers.py     # every number of the article -> ../numbers.txt and .
 python figures.py          # all figures -> ../figures/ (PDF and PNG); python figures.py network  draws one
 ```
 
-Each of the last three takes a few minutes on a laptop. `numbers.txt` and `numbers.json` in this repository are the
-output of `make_numbers.py` for version 1.0.0; after a new run, `git diff` shows whether anything has changed.
+Each of the last three takes a few minutes on a laptop (about three of them for the ray-traced picture of water).
+`numbers.txt` and `numbers.json` in this repository are the output of `make_numbers.py` for version 1.0.1; after a new
+run, `git diff` shows whether anything has changed.
 
 | figure of the article | function in `figures.py` |
 |---|---|
@@ -51,7 +54,8 @@ output of `make_numbers.py` for version 1.0.0; after a new run, `git diff` shows
 | 7 | `orbital_relaxation` |
 | 8 | `forces` |
 | 9 | `gridmap` |
-| 10 | `network` |
+| 10 | `water_forces` |
+| 11 | `network` |
 | TOC graphic | `toc` |
 
 ## Files
@@ -63,6 +67,7 @@ output of `make_numbers.py` for version 1.0.0; after a new run, `git diff` shows
 | `code/test_ksgrid.py` | tests of every derivative against differences of energies |
 | `code/make_numbers.py` | every number quoted in the article and in the Supporting Information, in the order of the text |
 | `code/figures.py` | all figures and the TOC graphic |
+| `code/molrender.py` | a small ray tracer (spheres, cylinders, cones; NumPy only) for the picture of water in Figure 10 |
 | `code/ref_pyscf.py` | comparison with PySCF 2.14: same grid, own grids, functionals against Libxc, water with and without grid response |
 | `code/ref_orca.py` | comparison with ORCA 6.1.1 |
 | `code/run_ref.slurm`, `code/run_orca.slurm` | the batch scripts used for the two comparisons |

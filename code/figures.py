@@ -10,6 +10,7 @@ from matplotlib.patches import Rectangle
 from matplotlib.ticker import AutoMinorLocator, NullLocator
 import ksgrid as ks
 import extras as ex
+import molrender as mr
 
 PI = np.pi
 BLUE, RED, OCHRE, GREY, INK = '#1244b8', '#a80f18', '#c98500', '#7f7f7f', '#000000'
@@ -365,6 +366,45 @@ def gridmap():
     return {k: float(g[k][1]) for k in ('xc_points', 'xc_weights')}
 
 
+# ---------------------------------------------------------------- 9c. water: the forces that the default gradient leaves out
+def water_missing(level='0'):
+    """from the results of ref_pyscf.py (part D): the nuclei X (bohr), the part of the force on each nucleus that the default
+    gradient of PySCF leaves out, and the complete force; x from H to H, y away from the hydrogens, z normal to their plane"""
+    d = json.load(open(os.path.join(HERE, 'reference', 'ref_pyscf.json')))['D'][level]
+    g0, g1, fd = (np.array(d[k]) for k in ('g_noresp', 'g_resp', 'g_fd')); assert np.abs(g1 - fd).max() < 2e-10
+    R = np.array([(0.0, 0.0, 0.0), (1.81, 0.09, 0.0), (-0.45, 1.76, 0.06)]); u1, u2 = mr.unit(R[1] - R[0]), mr.unit(R[2] - R[0])
+    t, up = mr.unit(u2 - u1), -mr.unit(u1 + u2); B = np.stack([t, up, np.cross(t, up)])
+    return (R - R[0]) @ B.T, (g0 - g1) @ B.T, -g1 @ B.T
+
+
+def water_forces(dpi=600):
+    """ray-traced (molrender.py, about three minutes); arrows of 230 bohr per Eh/bohr"""
+    X, miss, _ = water_missing(); K = 230.0; rad = [0.58, 0.40, 0.40]
+    mO, mH, mA, mS = (mr.Material(c, k, n) for c, k, n in (('#cc1f1f', 0.45, 70), ('#f2f2f2', 0.40, 70), ('#d99a00', 0.45, 45), ('#2b2b30', 0.35, 45)))
+    prims = [mr.Sphere(X[i], rad[i], m) for i, m in enumerate((mO, mH, mH))]
+    for i in (1, 2):
+        mid = 0.5*(X[0] + X[i]) + 0.09*mr.unit(X[i] - X[0])               # the colours meet halfway between the two surfaces
+        prims += [mr.Cylinder(X[0], mid, 0.15, mO), mr.Cylinder(mid, X[i], 0.15, mH)]
+    tails = np.array([x + (r + 0.07)*mr.unit(v) for x, v, r in zip(X, miss, rad)]); tips = tails + K*miss
+    for a, b in zip(tails, tips): prims += mr.arrow(a, b, mA)
+    x0, x1 = min(X[1, 0] - rad[1], tips[:, 0].min()) - 0.30, max(X[2, 0] + rad[2], tips[:, 0].max()) + 0.42
+    y0, y1 = min(X[1:, 1].min() - rad[1], tips[:, 1].min()) - 0.32, max(rad[0], tips[:, 1].max()) + 0.30
+    # the same three arrows joined head to tail, in the free corner at the top left; their sum (dark) in front of the corner
+    rel = np.cumsum(np.vstack([np.zeros(3), K*miss]), axis=0)
+    pts = np.array([x0 + 0.42 - rel[:, 0].min(), y1 - 0.34 - rel[:, 1].max(), 0.0]) + rel
+    for a, b in zip(pts[:-1], pts[1:]): prims += mr.arrow(a, b - 0.05*mr.unit(b - a), mA, rs=0.042, rh=0.115, lh=0.30)
+    L = np.linalg.norm(pts[-1] - pts[0]); up = np.array([0, 0, 0.12]); prims += mr.arrow(pts[0] + up, pts[-1] + up, mS, rs=0.045, rh=0.13, lh=0.60*L)
+    S = COL1/(x1 - x0); img = mr.render(prims, x0, x1, y0, y1, ppb=S*dpi)
+    fig = plt.figure(figsize=(COL1, (y1 - y0)*S)); ax = fig.add_axes([0, 0, 1, 1]); ax.set_axis_off()
+    ax.imshow(img, extent=(x0, x1, y0, y1), interpolation='none'); ax.set_xlim(x0, x1); ax.set_ylim(y0, y1)
+    for a, b, v, side in zip(tails, tips, miss, (-1, 1, 1)):              # the numbers beside the shafts
+        u = mr.unit(v); q = 0.5*(a + b) + side*0.40*np.array([-u[1], u[0], 0.0])
+        ax.text(q[0], q[1], f'{1e3*np.linalg.norm(v):.1f}', ha='center', va='center')
+    c = 0.5*(pts[0] + pts[-1]); ax.text(c[0] + 0.10, c[1] - 0.30, f'sum: {1e3*np.linalg.norm(miss.sum(0)):.1f}', ha='center', va='top')
+    ax.text(0.5*(X[1, 0] + X[2, 0]), y0 + 0.13, r'in $10^{-3}\,\Eh$/bohr', ha='center', va='bottom'); save(fig, 'water_forces')
+    return {'left out per nucleus': np.linalg.norm(miss, axis=1).tolist(), 'sum': float(np.linalg.norm(miss.sum(0)))}
+
+
 # ---------------------------------------------------------------- 10. a small network in place of the enhancement factor
 def network():
     p, kept = ex.train(100000, record=(100,)); s = np.linspace(0, 3, 301); S = np.linspace(0, 5, 501)
@@ -407,7 +447,7 @@ def toc():
     save(fig, 'toc')
 
 
-ALL = {f.__name__: f for f in (twelve_variables, functional_derivative, stationarity, gradients, twoforms, scf_scheme, orbital_relaxation, forces, gridmap, network, toc)}
+ALL = {f.__name__: f for f in (twelve_variables, functional_derivative, stationarity, gradients, twoforms, scf_scheme, orbital_relaxation, forces, gridmap, water_forces, network, toc)}
 if __name__ == '__main__':
     for name in (sys.argv[1:] or ALL):
         out = ALL[name]()

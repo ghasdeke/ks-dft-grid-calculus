@@ -199,6 +199,11 @@ for q in figures.force_errors_h2(): out(f'    {q["nr"]:3d} x {q["na"]:2d} {q["po
 out('  H2O, PBE/def2-SVP (PySCF 2.14.0): level, points, E, largest error without / with grid_response, |sum of forces| without / with')
 for q in figures.force_errors_water(): out(f'    {q["level"]:2d} {q["points"]:7d}  {q["E"]:.8f}   {q["without"]:.2e}  {q["complete"]:.1e}   {q["sum_without"]:.2e}  {q["sum_complete"]:.0e}')
 DATA['fig9'] = {'h2': figures.force_errors_h2(), 'water': figures.force_errors_water()}
+X, miss, full = figures.water_missing(); nm = np.linalg.norm; ang = [float(np.degrees(np.arccos(miss[i] @ X[i]/(nm(miss[i])*nm(X[i]))))) for i in (1, 2)]
+out('  Figure 10, H2O on level 0: part of the force that the default gradient leaves out, per nucleus (O, H, H), 1e-3 Eh/bohr: ' + ', '.join(f'{1e3*nm(v):.2f}' for v in miss)
+    + '   share of the complete force: ' + ', '.join(f'{nm(v)/nm(f):.3f}' for v, f in zip(miss, full)))
+out(f'    angle to the O-H bond at the H atoms: {ang[0]:.1f} and {ang[1]:.1f} degrees   largest component perpendicular to the plane of the nuclei: {1e3*np.abs(miss[:, 2]).max():.2f}   norm of the sum: {1e3*nm(miss.sum(0)):.2f}')
+DATA['fig10'] = {'left_out': miss.tolist(), 'share': [float(nm(v)/nm(f)) for v, f in zip(miss, full)], 'angle_to_bond': ang, 'sum': float(nm(miss.sum(0)))}
 c = ks.setup(ks.molecule(['H', 'H'], [-1.0, 1.0], '6-31G'), 'PBE', 80, 20); g = ks.gradient(c, ks.scf(c))
 out(f'  H2 with 80 x 20 = 1600 points per atom (not in the sequence above): (ii) + (iii) {g["xc_points"][1] + g["xc_weights"][1]:+.1e}')
 
