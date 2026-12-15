@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the article."
+title: "Kohn-Sham DFT on a grid: program and scripts of the tutorial"
+version: 1.0.0
+license: MIT
+repository-code: "https://github.com/ghasdeke/ks-dft-grid-calculus"
+authors:
+  - family-names: "Ghassemi Tabrizi"
+    given-names: "Shadan"
+preferred-citation:
+  type: article
+  title: "Kohn-Sham Density Functional Theory on a Grid Is Ordinary Calculus: From Quadrature Weights to Nuclear Forces"
+  authors:
+    - family-names: "Ghassemi Tabrizi"
+      given-names: "Shadan"
+  journal: "The Journal of Physical Chemistry A"
+  year: 2026
+  notes: "submitted"

@@ -1,0 +1,280 @@
+
+=== Sections 2-4. Helium, LDA, 6-31G, 60 radii
+E = -2.82669774   cycles 26   eps = -0.556391, 1.088763   electrons on the grid 1.9999999999
+P  11: 0.663450   12: 0.610654   22: 0.562060      S12 = 0.634148     c = -0.575956, -0.530123
+parts: T 2.762863  V -6.626518  J 2.018661  xc -0.981704
+
+=== Figure 1 and Table S1. Exchange energy of this density on 12 radii
+   g       r_g         w_g       rho_g     w_g e_g   dEx/drho_g   (1/w_g) dEx/drho_g
+   1     0.0147       0.0001     2.81594    -0.00024     -0.00011     -1.39059
+   2     0.0608       0.0029     2.62361    -0.00783     -0.00398     -1.35818
+   3     0.1438       0.0273     1.97687    -0.04994     -0.03368     -1.23590
+   4     0.2755       0.1542     1.18306    -0.14254     -0.16065     -1.04150
+   5     0.4764       0.7025     0.58112    -0.25162     -0.57731     -0.82176
+   6     0.7849       2.9580     0.20026    -0.25596     -1.70420     -0.57613
+   7     1.2741      12.6546     0.04204    -0.13664     -4.33320     -0.34242
+   8     2.0989      60.0604     0.00363    -0.02477     -9.09186     -0.15138
+   9     3.6303     353.0946     0.00002    -0.00012     -9.11733     -0.02582
+  10     6.9526    3078.2164     0.00000    -0.00000     -0.07363     -0.00002
+  11    16.4605   58288.7219     0.00000    -0.00000     -0.00000     -0.00000
+  12    67.8274 7919382.5381     0.00000    -0.00000     -0.00000     -0.00000
+  small values: g = 9: rho 1.8e-05, w e -1.2e-04   g = 10: rho 1.4e-14, w e -7.9e-16   g = 11: rho 3.5e-72, w e -2.3e-91   g = 12: rho 0.0e+00, w e -0.0e+00
+   12 radii: electrons 2.00149864   Ex = -0.86966247
+   24 radii: electrons 1.99999683   Ex = -0.86948593
+   48 radii: electrons 2.00000000   Ex = -0.86948550
+   96 radii: electrons 2.00000000   Ex = -0.86948550
+  complete calculations (LDA) with n radii: 12: -2.82697777   24: -2.82669817   48: -2.82669774   60: -2.82669774   96: -2.82669774
+
+=== Section 3. Electrons added in a thin shell (exchange, r0 = 1 bohr, width 0.08 bohr)
+  mean of v_x over the shell: -0.454314
+  0.100 electrons: first order -0.045431   from two energies -0.047439
+  0.010 electrons: first order -0.004543   from two energies -0.004564
+  0.001 electrons: first order -0.000454   from two energies -0.000455
+
+=== Table S2. The matrices of helium (LDA) and the derivative of the energy from two energies
+  h                            11: -1.879626   12: -1.546409   22: -1.295190
+  J                            11: 2.435466   12: 1.310282   22: 1.461150
+  Vxc                          11: -0.835820   12: -0.417016   22: -0.396079
+  F = h + J + Vxc              11: -0.279979   12: -0.653144   22: -0.230118
+  dE/dP from two energies      11: -0.279979   12: -0.653144   22: -0.230118
+  dExc/dP from two energies    11: -0.835820   12: -0.417016   22: -0.396079
+  largest difference F - dE/dP: 2.0e-10
+
+=== Figure 3. The orbital with the share s of the second basis function
+  s = 0.1500: E = -2.450846  slope from F -2.007232  from two energies -2.007232   (Fc)/(Sc) = 0.043330, -0.590173
+  s = 0.4793: E = -2.826698  slope from F 0.000000  from two energies 0.000000   (Fc)/(Sc) = -0.556391, -0.556391
+
+=== Section 5. Helium, PBE, 6-31G, 60 radii
+E = -2.88445626   cycles 27   eps = -0.565096   Exc = -1.05409268   Vxc 11: -0.883635   12: -0.430268   22: -0.395435
+  electrons added in a thin shell (width 0.05 bohr), change of Exc per electron:
+    r0 = 0.5: from two energies -0.9091   both terms -0.9091   de/drho alone -0.8172
+    r0 = 1.0: from two energies -0.5213   both terms -0.5213   de/drho alone -0.4651
+    r0 = 1.5: from two energies -0.3012   both terms -0.3012   de/drho alone -0.2855
+    r0 = 2.0: from two energies -0.1956   both terms -0.1956   de/drho alone -0.2008
+
+=== Figure 4c and Table S3. Exchange-correlation matrix of helium (PBE, density of the 60-radii calculation) on grids of n radii
+   n   form                          11          12          22       largest deviation from two energies
+    8  sum of the chain rule         -0.873739   -0.428970   -0.389355    1.9e-10
+    8  potential, then quadrature    -0.876452   -0.424146   -0.389837    4.8e-03
+    8  two energies                  -0.873739   -0.428970   -0.389355    0.0e+00
+       Exc = -1.04474440
+   12  sum of the chain rule         -0.883334   -0.430486   -0.396967    1.9e-10
+   12  potential, then quadrature    -0.882440   -0.429572   -0.394264    2.7e-03
+   12  two energies                  -0.883334   -0.430486   -0.396967    0.0e+00
+       Exc = -1.05484792
+   16  sum of the chain rule         -0.883681   -0.430276   -0.395170    1.9e-10
+   16  potential, then quadrature    -0.883585   -0.430122   -0.396005    8.4e-04
+   16  two energies                  -0.883681   -0.430276   -0.395170    0.0e+00
+       Exc = -1.05401640
+   24  sum of the chain rule         -0.883635   -0.430270   -0.395439    1.9e-10
+   24  potential, then quadrature    -0.883634   -0.430266   -0.395521    8.2e-05
+   24  two energies                  -0.883635   -0.430270   -0.395439    0.0e+00
+       Exc = -1.05409387
+   32  sum of the chain rule         -0.883635   -0.430268   -0.395436    1.9e-10
+   32  potential, then quadrature    -0.883635   -0.430268   -0.395441    5.8e-06
+   32  two energies                  -0.883635   -0.430268   -0.395436    0.0e+00
+       Exc = -1.05409273
+   48  sum of the chain rule         -0.883635   -0.430268   -0.395435    1.9e-10
+   48  potential, then quadrature    -0.883635   -0.430268   -0.395435    1.7e-08
+   48  two energies                  -0.883635   -0.430268   -0.395435    0.0e+00
+       Exc = -1.05409268
+   64  sum of the chain rule         -0.883635   -0.430268   -0.395435    1.9e-10
+   64  potential, then quadrature    -0.883635   -0.430268   -0.395435    1.7e-10
+   64  two energies                  -0.883635   -0.430268   -0.395435    0.0e+00
+       Exc = -1.05409268
+   96  sum of the chain rule         -0.883635   -0.430268   -0.395435    1.9e-10
+   96  potential, then quadrature    -0.883635   -0.430268   -0.395435    1.7e-10
+   96  two energies                  -0.883635   -0.430268   -0.395435    0.0e+00
+       Exc = -1.05409268
+
+=== Figure 5 and Section S7. H2 (R = 2.0, PBE, 6-31G): the gradient term of sum P V in the two forms
+  grid 50 x 24: sum of 2 e_sigma |grad rho|^2 -0.0588416883   of -rho div(2 e_sigma grad rho) -0.0588416901 (step 1e-5: -0.0588416904)   difference -1.75e-09
+      largest deviation from two energies: derivative of the sum 6.9e-10   potential, then quadrature 1.0e-08
+  grid 20 x 8: sum of 2 e_sigma |grad rho|^2 -0.0588354224   of -rho div(2 e_sigma grad rho) -0.0587682977 (step 1e-5: -0.0587682980)   difference 6.71e-05
+      largest deviation from two energies: derivative of the sum 6.9e-10   potential, then quadrature 1.0e-04
+
+=== Section 6. The cycles of the calculation for helium (LDA), starting from P = 0
+  cycle  1: E = 0.00000000   largest change of P 1.2e+00
+  cycle  2: E = -2.68822991   largest change of P 6.9e-01
+  cycle  3: E = -2.80966803   largest change of P 2.2e-01
+  cycle  4: E = -2.82460668   largest change of P 7.9e-02
+  cycle  5: E = -2.82643316   largest change of P 2.8e-02
+  cycle  6: E = -2.82666450   largest change of P 9.9e-03
+  cycle 26: E = -2.82669774   largest change of P 9.9e-12
+
+=== Table S9. Energies, 6-31G; this program (60 x 30) against PySCF (same grid; own grid, level 9) and ORCA (DefGrid3)
+  He          HF    E = -2.85516043   PySCF same grid   -1.8e-15   PySCF own grid      -       ORCA    4.4e-12
+  He          LDA   E = -2.82669774   PySCF same grid    0.0e+00   PySCF own grid   -9.2e-11   ORCA   -8.8e-11
+  He          PBE   E = -2.88445626   PySCF same grid    0.0e+00   PySCF own grid   -9.8e-11   ORCA   -1.9e-06
+  He          PBE0  E = -2.88769420   PySCF same grid   -8.9e-16   PySCF own grid   -7.6e-11   ORCA   -1.4e-06
+  H2 R=1.4    HF    E = -1.12674270   PySCF same grid   -2.7e-14   PySCF own grid      -       ORCA    8.6e-13
+  H2 R=1.4    LDA   E = -1.13266913   PySCF same grid   -2.8e-14   PySCF own grid    4.9e-10   ORCA    5.3e-10
+  H2 R=1.4    PBE   E = -1.16191576   PySCF same grid   -3.0e-14   PySCF own grid    5.1e-10   ORCA   -1.1e-06
+  H2 R=1.4    PBE0  E = -1.16388196   PySCF same grid   -2.9e-14   PySCF own grid    4.0e-10   ORCA   -8.2e-07
+  H2 R=2.0    HF    E = -1.08381072   PySCF same grid   -3.6e-15   PySCF own grid      -       ORCA    1.6e-12
+  H2 R=2.0    LDA   E = -1.10305375   PySCF same grid   -2.9e-15   PySCF own grid   -1.0e-09   ORCA   -3.9e-10
+  H2 R=2.0    PBE   E = -1.12786430   PySCF same grid   -3.3e-15   PySCF own grid   -1.3e-09   ORCA   -1.0e-06
+  H2 R=2.0    PBE0  E = -1.12691214   PySCF same grid   -2.7e-15   PySCF own grid   -9.1e-10   ORCA   -7.3e-07
+  HeH+ R=1.5  HF    E = -2.90950143   PySCF same grid    8.9e-15   PySCF own grid      -       ORCA    4.0e-12
+  HeH+ R=1.5  LDA   E = -2.89183381   PySCF same grid    1.2e-14   PySCF own grid    3.3e-10   ORCA    5.4e-09
+  HeH+ R=1.5  PBE   E = -2.95120562   PySCF same grid    8.9e-15   PySCF own grid    4.1e-10   ORCA   -1.9e-06
+  HeH+ R=1.5  PBE0  E = -2.95119546   PySCF same grid    9.8e-15   PySCF own grid    3.8e-10   ORCA   -1.4e-06
+  PBE and PBE0 with the rounded parameters beta = 0.066725 and mu = 0.21952 in this program: ORCA - this work
+    He          PBE   E = -2.88445821   ORCA - this work   -1.3e-10
+    He          PBE0  E = -2.88769561   ORCA - this work   -1.1e-10
+    H2 R=1.4    PBE   E = -1.16191690   ORCA - this work    7.9e-10
+    H2 R=1.4    PBE0  E = -1.16388277   ORCA - this work    6.5e-10
+    H2 R=2.0    PBE   E = -1.12786533   ORCA - this work   -4.2e-10
+    H2 R=2.0    PBE0  E = -1.12691287   ORCA - this work   -3.8e-10
+    HeH+ R=1.5  PBE   E = -2.95120754   ORCA - this work    1.0e-09
+    HeH+ R=1.5  PBE0  E = -2.95119685   ORCA - this work    1.9e-09
+    largest: 1.9e-09
+  PySCF on the same grid, all 105 records: largest |dE| 3.0e-14; keys of a record: ['E', 'E_pyscf', 'dE', 'deps']
+  worst of part A as stored: {'dE': 3.019806626980426e-14, 'dExc': 1.1305778535586342e-10, 'deps': 3.2873703759150885e-10, 'dforce': 9.502432174457454e-11}
+
+=== Figure 7. H2, PBE, 6-31G, grid 50 x 24: the orbital of R kept at R + delta
+  delta = 0.4000: change of the energy +0.035892   cost of keeping the orbital 2.15e-03   share 0.5264 -> 0.5650
+  delta = 0.2000: change of the energy +0.017865   cost of keeping the orbital 6.25e-04   share 0.5264 -> 0.5473
+  delta = 0.1000: change of the energy +0.008852   cost of keeping the orbital 1.68e-04   share 0.5264 -> 0.5372
+  delta = 0.0500: change of the energy +0.004396   cost of keeping the orbital 4.37e-05   share 0.5264 -> 0.5319
+  delta = 0.0250: change of the energy +0.002189   cost of keeping the orbital 1.11e-05   share 0.5264 -> 0.5292
+  delta = 0.0125: change of the energy +0.001092   cost of keeping the orbital 2.81e-06   share 0.5264 -> 0.5278
+
+=== Figure 8a and Table S4. Parts of dE/dz of the second nucleus (Eh/bohr), PBE, 6-31G
+  H2 R=2.0, grid 50 x 24 (2400 points): E = -1.12786430
+      nn             0.25000000   -0.25000000
+      hf            -0.29213016    0.29213016
+      h             -0.54130330    0.54130330
+      J              0.56549665   -0.56549665
+      K             -0.00000000    0.00000000
+      S              0.12415072   -0.12415072
+      xc_basis      -0.19338264    0.19338264
+      xc_points     -0.15767133    0.15767133
+      xc_weights     0.15767120   -0.15767120
+      total         -0.08716887    0.08716887
+      two energies  -0.08716887    0.08716887
+      without the grid terms   -0.08716873    0.08716873   error 1.4e-07   sum over the nuclei 2.8e-17
+      complete: error 3.6e-12   sum over the nuclei 0.0e+00   points + weights 1.36e-07
+  H2 R=2.0, grid 20 x 8 (320 points): E = -1.12783171
+      nn             0.25000000   -0.25000000
+      hf            -0.29211390    0.29211390
+      h             -0.54126777    0.54126777
+      J              0.56544566   -0.56544566
+      K             -0.00000000    0.00000000
+      S              0.12414549   -0.12414549
+      xc_basis      -0.19327424    0.19327424
+      xc_points     -0.15760830    0.15760830
+      xc_weights     0.15766154   -0.15766154
+      total         -0.08701154    0.08701154
+      two energies  -0.08701154    0.08701154
+      without the grid terms   -0.08706477    0.08706477   error 5.3e-05   sum over the nuclei 1.4e-17
+      complete: error 2.9e-12   sum over the nuclei 1.4e-17   points + weights -5.32e-05
+  HeH+ R=1.5, grid 50 x 24 (2400 points): E = -2.95120562
+      nn             0.88888889   -0.88888889
+      hf            -0.53989593    0.79797329
+      h             -1.36842779    1.11035043
+      J              0.82314769   -0.82314769
+      K             -0.00000000    0.00000000
+      S              0.45988732   -0.45988732
+      xc_basis      -0.26442540    0.26442556
+      xc_points     -0.26696904    0.26696889
+      xc_weights     0.26696855   -0.26696855
+      total         -0.00082572    0.00082572
+      two energies  -0.00082572    0.00082572
+      without the grid terms   -0.00082522    0.00082538   error 4.9e-07   sum over the nuclei 1.6e-07
+      complete: error 3.4e-12   sum over the nuclei -1.1e-16   points + weights 3.37e-07
+  HeH+ R=1.5, grid 20 x 8 (320 points): E = -2.95118742
+      nn             0.88888889   -0.88888889
+      hf            -0.53988420    0.79797819
+      h             -1.36842713    1.11033313
+      J              0.82313857   -0.82313857
+      K             -0.00000000    0.00000000
+      S              0.45987366   -0.45987366
+      xc_basis      -0.26411020    0.26440091
+      xc_points     -0.26695475    0.26666404
+      xc_weights     0.26782397   -0.26782397
+      total          0.00034881   -0.00034881
+      two energies   0.00034881   -0.00034881
+      without the grid terms   -0.00052041    0.00081112   error 1.2e-03   sum over the nuclei 2.9e-04
+      complete: error 5.3e-12   sum over the nuclei -5.6e-17   points + weights -1.16e-03
+
+=== Figure 9 and Section S8. The two contributions of the grid as integrals (H2, R = 2.0, PBE, 6-31G, nucleus at z = +1)
+  grid 50 x 24: (ii) points 0.157671   (iii) weights -0.157671
+  rectangular mesh, spacing 0.02 bohr, |z| < 14, x < 12: integral of W_A de/dz 0.157677   of e dW_A/dz -0.157677
+  rectangular mesh, spacing 0.01 bohr, |z| < 14, x < 12: integral of W_A de/dz 0.157673   of e dW_A/dz -0.157673
+  on a finite grid: (iii) = field of Figure 9c on the points of A + (points of A - points of B) applied to e dW_A/dz_A
+    20 x 8: (iii) -0.15766154 = -0.15760545 + (-5.61e-05);   (ii) + (iii) -5.32e-05, (ii) + field alone +2.85e-06
+    50 x 24: (iii) -0.15767120 = -0.15767129 + (+9.14e-08);   (ii) + (iii) +1.36e-07, (ii) + field alone +4.50e-08
+
+=== Figure 8b and Table S6. Deviation of the analytic gradient from energy differences against the size of the grid
+  H2 (this program): radii x directions, points, error without the grid terms, error of the complete derivative
+     10 x  4     80   5.6e-03   1.8e-12
+     14 x  6    168   1.2e-03   3.3e-12
+     20 x  8    320   5.3e-05   2.9e-12
+     28 x 12    672   2.3e-05   3.4e-12
+     40 x 16   1280   9.6e-07   3.6e-12
+     56 x 24   2688   1.6e-08   3.0e-12
+     80 x 32   5120   4.5e-09   4.0e-12
+    110 x 44   9680   6.4e-11   3.8e-12
+    150 x 60  18000   1.2e-11   3.8e-12
+  H2O, PBE/def2-SVP (PySCF 2.14.0): level, points, E, largest error without / with grid_response, |sum of forces| without / with
+     0    2328  -76.25248920   7.15e-03  7.4e-11   1.32e-03  4e-15
+     1   10128  -76.27217789   4.57e-05  5.7e-11   4.55e-05  7e-15
+     2   21952  -76.27218049   1.05e-05  6.9e-11   1.12e-05  8e-15
+     3   33704  -76.27218051   7.26e-06  8.2e-11   6.56e-07  9e-15
+     4   59680  -76.27218064   2.86e-07  9.6e-11   7.30e-07  1e-14
+     5   90064  -76.27218064   1.42e-07  7.5e-11   2.21e-07  7e-15
+     7  187064  -76.27218064   2.36e-08  9.5e-11   3.26e-08  2e-14
+     9  489832  -76.27218064   1.16e-08  1.0e-10   1.59e-08  3e-15
+  H2 with 80 x 20 = 1600 points per atom (not in the sequence above): (ii) + (iii) +9.0e-10
+
+=== Section 7, Table S4 and Table S5. Consistency with the energy is not convergence with the grid (H2, R = 2.0, PBE, 6-31G)
+   20 x   8 =   160 per atom: complete 0.087011537   without the grid terms 0.087064771
+   50 x  24 =  1200 per atom: complete 0.087168868   without the grid terms 0.087168731
+  150 x  60 =  9000 per atom: complete 0.087168789   without the grid terms 0.087168789
+  250 x 100 = 25000 per atom: complete 0.087168789   without the grid terms 0.087168789
+  1200 points per atom, divided differently between radii and directions: (ii) + (iii) of the second nucleus
+     30 x 40:  1.74e-05   complete 0.087186699
+     40 x 30:  1.11e-06   complete 0.087169823
+     50 x 24:  1.36e-07   complete 0.087168868
+     60 x 20:  2.83e-08   complete 0.087168799
+     75 x 16: -1.52e-07   complete 0.087168757
+    100 x 12: -9.44e-07   complete 0.087167786
+  refining radii and directions separately; G - G(250 x 100)
+     60 x  20: (ii) + (iii)  2.83e-08   G - G(250 x 100)  9.84e-09
+     60 x 100: (ii) + (iii)  4.58e-08   G - G(250 x 100)  3.60e-08
+    250 x  20: (ii) + (iii) -7.40e-10   G - G(250 x 100) -7.98e-09
+    250 x 100: (ii) + (iii)  6.58e-15   G - G(250 x 100)  0.00e+00
+
+=== Section 8. A network with seven parameters in place of the enhancement factor of PBE exchange
+  after      0 steps: D = 3.750e+00
+  after    100 steps: D = 8.824e-03
+  after   1000 steps: D = 1.684e-03
+  after  10000 steps: D = 8.072e-05
+  after 100000 steps: D = 7.696e-05   largest |dD/dp| 4.0e-06   largest deviation on [0, 3]: 0.0050
+  parameters c, w1, b1, v1, w2, b2, v2: 0.964265, 1.619799, -3.141889, 0.443726, 3.099943, -2.864729, 0.229413
+  dD/dp against two values of D at the start: 6.1e-10
+  at s = 0: F_x = 0.99501, dF_x/ds = 0.0648 (PBE: 1 and 0); de_x/dsigma = e_x(LDA) (dF_x/ds) s/(2 sigma) therefore grows like 1/sqrt(sigma)
+  F_x(|t|) at t = 0, step 1e-4: one-sided quotients -0.06482 and +0.06482, central 0.0e+00
+  He (60 x 30): points with density 46, with sigma = 0 exactly 0, smallest s 3.2e-03, smallest sigma 1.2e-20
+  H2 R=1.4 (60 x 30): points with density 2900, with sigma = 0 exactly 0, smallest s 9.6e-03, smallest sigma 5.0e-27
+  H2 R=2.0 (60 x 30): points with density 2902, with sigma = 0 exactly 0, smallest s 1.0e-02, smallest sigma 1.8e-26
+  Table S8: the same program with the network
+    He        E(PBE) = -2.884456   E(network) = -2.883569   difference +0.888 mEh   F against two energies 1.9e-10
+    H2 R=1.4  E(PBE) = -1.161916   E(network) = -1.161636   difference +0.280 mEh   F against two energies 4.1e-10
+              dE/dz: PBE -0.006772   network -0.006664   against two energies 1.4e-12
+    H2 R=2.0  E(PBE) = -1.127864   E(network) = -1.127499   difference +0.365 mEh   F against two energies 6.9e-10
+              dE/dz: PBE 0.087169   network 0.087323   against two energies 3.0e-12
+  helium: derivative of the energy with respect to the parameters
+    at fixed P:                -0.882851  -0.050589  -0.049681  -0.154530  -0.033034  -0.040390  -0.397381
+    from two complete calculations:  -0.882851  -0.050589  -0.049681  -0.154530  -0.033034  -0.040390  -0.397381    largest difference 6.3e-11
+
+=== Section 8 and Section S9. Outside the data, and where the difference of the energies comes from
+  s = 3: network 1.5695   PBE 1.5714
+  s = 5: network 1.6343   PBE 1.7013
+  s = 10000: network 1.6374   PBE 1.8040
+  exchange energy of the network minus that of PBE at the converged PBE density (60 x 30), split at s = 3 (mEh)
+    He        s <= 3: +0.609   s > 3: +0.278   total +0.888   share of s > 3: 31%   electrons at s > 3: 4.3%
+    H2 R=1.4  s <= 3: +0.056   s > 3: +0.224   total +0.280   share of s > 3: 80%   electrons at s > 3: 4.9%
+    H2 R=2.0  s <= 3: +0.127   s > 3: +0.238   total +0.365   share of s > 3: 65%   electrons at s > 3: 4.9%
+  H2 R=1.4, F_x = (1 - lambda) F_PBE + lambda F_net: dE/dlambda at 0 from two SCF energies 0.279831 mEh, E(1) - E(0) 0.279818 mEh

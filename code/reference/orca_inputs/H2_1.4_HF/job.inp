@@ -1,0 +1,5 @@
+! HF 6-31G NoRI DefGrid3 VeryTightSCF Bohrs EnGrad
+* xyz 0 1
+H 0.0 0.0 -0.7000000000
+H 0.0 0.0 0.7000000000
+*

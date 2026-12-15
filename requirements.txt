@@ -1,0 +1,5 @@
+numpy>=2.0
+scipy>=1.13
+matplotlib>=3.8
+# only for rerunning the reference calculations (code/ref_pyscf.py):
+# pyscf==2.14.0
