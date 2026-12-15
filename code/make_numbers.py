@@ -148,12 +148,12 @@ A = ref['A']; out(f'  PySCF on the same grid, all {len(A)} records: largest |dE|
 out(f'  worst of part A as stored: {ref.get("A_worst")}')
 
 # ------------------------------------------------------------------------------------------ Section 7: forces
-head('Figure 7. H2, PBE, 6-31G, grid 50 x 24: the orbital of R kept at R + delta')
+head('Figure 7. H2, PBE, 6-31G, grid 50 x 24: the mixing parameter t of R kept at R + delta, orbital renormalized')
 h2 = lambda R: (lambda c: (c, ks.scf(c)))(ks.setup(ks.molecule(['H', 'H'], [-R/2, R/2], '6-31G'), 'PBE', 50, 24))
 c1, r1 = h2(2.0); c0 = r1.C[:, 0]; share = lambda q: q.C[1, 0]/(q.C[0, 0] + q.C[1, 0])
 for d in (0.4, 0.2, 0.1, 0.05, 0.025, 0.0125):
     cd, rd = h2(2.0 + d); keep = ks.energy(cd, 2*np.outer(c0, c0)/(c0 @ cd.ints.S @ c0)).E
-    out(f'  delta = {d:6.4f}: change of the energy {rd.E - r1.E:+.6f}   cost of keeping the orbital {keep - rd.E:.2e}   share {share(r1):.4f} -> {share(rd):.4f}')
+    out(f'  delta = {d:6.4f}: change of the energy {rd.E - r1.E:+.6f}   cost of keeping t {keep - rd.E:.2e}   share {share(r1):.4f} -> {share(rd):.4f}')
 
 head('Figure 8a and Table S4. Parts of dE/dz of the second nucleus (Eh/bohr), PBE, 6-31G')
 KEYS = ('nn', 'hf', 'h', 'J', 'K', 'S', 'xc_basis', 'xc_points', 'xc_weights', 'total')
@@ -161,7 +161,7 @@ rows = []
 for label, sym, z, charge in (('H2 R=2.0', ['H', 'H'], [-1.0, 1.0], 0), ('HeH+ R=1.5', ['He', 'H'], [0.0, 1.5], 1)):
     for nr, na in ((50, 24), (20, 8)):
         c = ks.setup(ks.molecule(sym, z, '6-31G', charge), 'PBE', nr, na); q = ks.scf(c); g = ks.gradient(c, q)
-        fd = ex.force_from_energies(sym, z, 'PBE', '6-31G', nr, na, charge); nogrid = g['total'] - g['xc_points'] - g['xc_weights']
+        fd = ex.gradient_from_energies(sym, z, 'PBE', '6-31G', nr, na, charge); nogrid = g['total'] - g['xc_points'] - g['xc_weights']
         out(f'  {label}, grid {nr} x {na} ({len(c.grid.w)} points): E = {q.E:.8f}')
         for k in KEYS: out(f'      {k:11s}' + ''.join(f'{x:14.8f}' for x in g[k]))
         out('      two energies' + ''.join(f'{x:14.8f}' for x in fd)[1:])
@@ -204,6 +204,8 @@ out('  Figure 10, H2O on level 0: part of the force that the default gradient le
     + '   share of the complete force: ' + ', '.join(f'{nm(v)/nm(f):.3f}' for v, f in zip(miss, full)))
 out(f'    angle to the O-H bond at the H atoms: {ang[0]:.1f} and {ang[1]:.1f} degrees   largest component perpendicular to the plane of the nuclei: {1e3*np.abs(miss[:, 2]).max():.2f}   norm of the sum: {1e3*nm(miss.sum(0)):.2f}')
 DATA['fig10'] = {'left_out': miss.tolist(), 'share': [float(nm(v)/nm(f)) for v, f in zip(miss, full)], 'angle_to_bond': ang, 'sum': float(nm(miss.sum(0)))}
+out('  Table S10, H2O on level 0: gradient without / with grid_response per nucleus (O, H, H), Eh/bohr, in the axes of the input')
+for a, g0, g1 in zip('OHH', ref['D']['0']['g_noresp'], ref['D']['0']['g_resp']): out(f'    {a}  ' + ' '.join(f'{v:+.6f}' for v in g0) + '     ' + ' '.join(f'{v:+.6f}' for v in g1))
 c = ks.setup(ks.molecule(['H', 'H'], [-1.0, 1.0], '6-31G'), 'PBE', 80, 20); g = ks.gradient(c, ks.scf(c))
 out(f'  H2 with 80 x 20 = 1600 points per atom (not in the sequence above): (ii) + (iii) {g["xc_points"][1] + g["xc_weights"][1]:+.1e}')
 
@@ -251,7 +253,7 @@ for label, sym, z in (('He', ['He'], [0.0]), ('H2 R=1.4', ['H', 'H'], [-0.7, 0.7
     two = ex.dE_dP_from_two_energies(lambda Q: ks.energy(cn, Q).E, rn.P); row = {'system': label, 'E_pbe': rp.E, 'E_net': rn.E, 'dF': float(np.abs(rn.F - two).max())}
     line = f'    {label:9s} E(PBE) = {rp.E:.6f}   E(network) = {rn.E:.6f}   difference {1e3*(rn.E - rp.E):+.3f} mEh   F against two energies {row["dF"]:.1e}'
     if len(z) > 1:
-        gp, gn = ks.gradient(cp, rp)['total'][1], ks.gradient(cn, rn)['total'][1]; fd = ex.force_from_energies(sym, z, m)[1]
+        gp, gn = ks.gradient(cp, rp)['total'][1], ks.gradient(cn, rn)['total'][1]; fd = ex.gradient_from_energies(sym, z, m)[1]
         row.update(g_pbe=gp, g_net=gn, dg=abs(gn - fd)); line += f'\n              dE/dz: PBE {gp:.6f}   network {gn:.6f}   against two energies {abs(gn - fd):.1e}'
     out(line); rows.append(row)
 DATA['table7'] = rows

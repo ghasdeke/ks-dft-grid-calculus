@@ -132,13 +132,13 @@ E = -2.88445626   cycles 27   eps = -0.565096   Exc = -1.05409268   Vxc 11: -0.8
   PySCF on the same grid, all 105 records: largest |dE| 3.0e-14; keys of a record: ['E', 'E_pyscf', 'dE', 'deps']
   worst of part A as stored: {'dE': 3.019806626980426e-14, 'dExc': 1.1305778535586342e-10, 'deps': 3.2873703759150885e-10, 'dforce': 9.502432174457454e-11}
 
-=== Figure 7. H2, PBE, 6-31G, grid 50 x 24: the orbital of R kept at R + delta
-  delta = 0.4000: change of the energy +0.035892   cost of keeping the orbital 2.15e-03   share 0.5264 -> 0.5650
-  delta = 0.2000: change of the energy +0.017865   cost of keeping the orbital 6.25e-04   share 0.5264 -> 0.5473
-  delta = 0.1000: change of the energy +0.008852   cost of keeping the orbital 1.68e-04   share 0.5264 -> 0.5372
-  delta = 0.0500: change of the energy +0.004396   cost of keeping the orbital 4.37e-05   share 0.5264 -> 0.5319
-  delta = 0.0250: change of the energy +0.002189   cost of keeping the orbital 1.11e-05   share 0.5264 -> 0.5292
-  delta = 0.0125: change of the energy +0.001092   cost of keeping the orbital 2.81e-06   share 0.5264 -> 0.5278
+=== Figure 7. H2, PBE, 6-31G, grid 50 x 24: the mixing parameter t of R kept at R + delta, orbital renormalized
+  delta = 0.4000: change of the energy +0.035892   cost of keeping t 2.15e-03   share 0.5264 -> 0.5650
+  delta = 0.2000: change of the energy +0.017865   cost of keeping t 6.25e-04   share 0.5264 -> 0.5473
+  delta = 0.1000: change of the energy +0.008852   cost of keeping t 1.68e-04   share 0.5264 -> 0.5372
+  delta = 0.0500: change of the energy +0.004396   cost of keeping t 4.37e-05   share 0.5264 -> 0.5319
+  delta = 0.0250: change of the energy +0.002189   cost of keeping t 1.11e-05   share 0.5264 -> 0.5292
+  delta = 0.0125: change of the energy +0.001092   cost of keeping t 2.81e-06   share 0.5264 -> 0.5278
 
 === Figure 8a and Table S4. Parts of dE/dz of the second nucleus (Eh/bohr), PBE, 6-31G
   H2 R=2.0, grid 50 x 24 (2400 points): E = -1.12786430
@@ -228,6 +228,10 @@ E = -2.88445626   cycles 27   eps = -0.565096   Exc = -1.05409268   Vxc 11: -0.8
      9  489832  -76.27218064   1.16e-08  1.0e-10   1.59e-08  3e-15
   Figure 10, H2O on level 0: part of the force that the default gradient leaves out, per nucleus (O, H, H), 1e-3 Eh/bohr: 6.50, 7.50, 4.47   share of the complete force: 0.284, 0.305, 0.239
     angle to the O-H bond at the H atoms: 20.5 and 2.7 degrees   largest component perpendicular to the plane of the nuclei: 0.15   norm of the sum: 1.32
+  Table S10, H2O on level 0: gradient without / with grid_response per nucleus (O, H, H), Eh/bohr, in the axes of the input
+    O  +0.012197 +0.011034 +0.000393     +0.017813 +0.014304 +0.000347
+    H  -0.017222 +0.000976 +0.000067     -0.024369 +0.003254 +0.000124
+    H  +0.005640 -0.013182 -0.000394     +0.006556 -0.017558 -0.000471
   H2 with 80 x 20 = 1600 points per atom (not in the sequence above): (ii) + (iii) +9.0e-10
 
 === Section 7, Table S4 and Table S5. Consistency with the energy is not convergence with the grid (H2, R = 2.0, PBE, 6-31G)

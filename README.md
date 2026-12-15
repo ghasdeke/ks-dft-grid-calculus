@@ -13,10 +13,12 @@ parameters of a functional are ordinary derivatives of this function, and every 
 differences of energies. Functionals: LDA (Slater + VWN5), PBE, PBE0, Hartree–Fock, and a seven-parameter neural
 network in place of the PBE exchange enhancement factor.
 
-Version 1.0.1 is the version described in the submitted manuscript. Every number in the article and its Supporting
-Information is produced by `code/make_numbers.py`, every figure by `code/figures.py`. (Version 1.0.1 adds the picture of
-water, Figure 10, with its ray tracer `code/molrender.py` and the numbers quoted with it; the program and all other
-numbers are those of version 1.0.0.)
+Version 1.0.2 is the version described in the submitted manuscript. Every number in the article and its Supporting
+Information is produced by `code/make_numbers.py`, every figure by `code/figures.py`. The program `code/ksgrid.py` and
+all numbers are those of version 1.0.0. Version 1.0.1 added the picture of water, Figure 10, with its ray tracer
+`code/molrender.py` and the numbers quoted with it. Version 1.0.2 gives `force_from_energies` in `code/extras.py` the
+name of what it returns, `gradient_from_energies`, rewords the legend of Figure 7b, and prints the two gradients of
+water behind Figure 10.
 
 ## Install
 
@@ -40,7 +42,7 @@ python figures.py          # all figures -> ../figures/ (PDF and PNG); python fi
 ```
 
 Each of the last three takes a few minutes on a laptop (about three of them for the ray-traced picture of water).
-`numbers.txt` and `numbers.json` in this repository are the output of `make_numbers.py` for version 1.0.1; after a new
+`numbers.txt` and `numbers.json` in this repository are the output of `make_numbers.py` for version 1.0.2; after a new
 run, `git diff` shows whether anything has changed.
 
 | figure of the article | function in `figures.py` |

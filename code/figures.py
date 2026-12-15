@@ -244,7 +244,7 @@ def orbital_relaxation():
         change.append(abs(rd.E - r1.E)); cost.append(keep - rd.E)
     b.plot(ds, change[-1]*(ds/ds[-1]), color=GREY, lw=0.6, zorder=1); b.plot(ds, cost[-1]*(ds/ds[-1])**2, color=GREY, lw=0.6, zorder=1)
     b.plot(ds, change, ls='none', color=INK, marker='o', label='change of the energy')
-    b.plot(ds, cost, ls='none', color=RED, marker='s', ms=4.2, label='cost of keeping the orbital')
+    b.plot(ds, cost, ls='none', color=RED, marker='s', ms=4.2, label=r'cost of keeping $t$')
     b.set_xscale('log'); b.set_yscale('log'); b.set_xlabel(r'step $\delta$ (bohr)'); b.set_ylabel(r'energy ($\Eh$)'); b.set_xlim(0.009, 0.55)
     b.legend(loc='lower right', handlelength=1.0)
     b.text(ds[1]*1.15, change[1]*0.62, r'$\propto\delta$', ha='left', va='top'); b.text(ds[1]*1.15, cost[1]*0.5, r'$\propto\delta^2$', ha='left', va='top')
@@ -259,7 +259,7 @@ def force_errors_h2():
     sym, z, rows = ['H', 'H'], [-1.0, 1.0], []
     for nr, na in ((10, 4), (14, 6), (20, 8), (28, 12), (40, 16), (56, 24), (80, 32), (110, 44), (150, 60)):
         calc = ks.setup(ks.molecule(sym, z, '6-31G'), 'PBE', nr, na); r = ks.scf(calc); g = ks.gradient(calc, r)
-        fd = ex.force_from_energies(sym, z, 'PBE', '6-31G', nr, na)[1]
+        fd = ex.gradient_from_energies(sym, z, 'PBE', '6-31G', nr, na)[1]
         rows.append({'nr': nr, 'na': na, 'points': len(calc.grid.w), 'complete': float(abs(g['total'][1] - fd)),
                      'without': float(abs(g['total'][1] - g['xc_points'][1] - g['xc_weights'][1] - fd)),
                      'points_part': float(g['xc_points'][1]), 'weights_part': float(g['xc_weights'][1])})

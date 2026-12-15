@@ -20,7 +20,7 @@ def dE_dP_from_two_energies(f, P, d=1e-4):
     return out
 
 
-def force_from_energies(sym, z, method, basis='6-31G', nr=60, na=30, charge=0, h=1e-3):
+def gradient_from_energies(sym, z, method, basis='6-31G', nr=60, na=30, charge=0, h=1e-3):
     """dE/dz_A from four complete calculations per nucleus (error of fourth order in h)"""
     out = []
     for A in range(len(z)):
